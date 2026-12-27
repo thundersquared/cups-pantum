@@ -6,22 +6,30 @@ This is a pretty chill Docker image that builds the latest version of CUPS and b
 
 ## Quick Start
 
-1. Pull the image:
+Run with Docker Compose:
 ```bash
-docker pull ghcr.io/thundersquared/cups-pantum:latest
+docker compose up -d
 ```
 
-2. Run the container:
+The included `docker-compose.yml` passes the host USB bus into the container, so USB printers connected to the host are available in CUPS.
+
+Alternatively, pull and run the container manually:
 ```bash
+docker pull ghcr.io/thundersquared/cups-pantum:latest
+
 docker run -d \
   --name cups \
   -p 631:631 \
+  --device-cgroup-rule 'c 189:* rwm' \
+  -v /dev/bus/usb:/dev/bus/usb \
   -v cups-config:/etc/cups \
   -v cups-logs:/var/log/cups \
   -v cups-spool:/var/spool/cups \
   -v cups-cache:/var/cache/cups \
   ghcr.io/thundersquared/cups-pantum:latest
 ```
+
+USB passthrough requires a Linux host with `/dev/bus/usb`.
 
 ## Configuration
 
