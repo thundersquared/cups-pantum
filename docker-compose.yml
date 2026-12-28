@@ -1,0 +1,24 @@
+services:
+  cups:
+    image: ghcr.io/thundersquared/cups-pantum:latest
+    container_name: cups
+    restart: unless-stopped
+    ports:
+      - "631:631"
+    environment:
+      # Change this: CUPS is reachable from the network
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+    volumes:
+      - cups-config:/etc/cups
+      - cups-logs:/var/log/cups
+      - cups-spool:/var/spool/cups
+      - cups-cache:/var/cache/cups
+      - /dev/bus/usb:/dev/bus/usb
+    device_cgroup_rules:
+      - "c 189:* rwm"
+
+volumes:
+  cups-config:
+  cups-logs:
+  cups-spool:
+  cups-cache:
