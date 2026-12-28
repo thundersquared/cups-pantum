@@ -6,7 +6,7 @@ This is a pretty chill Docker image that builds the latest version of CUPS and b
 
 ## Quick Start
 
-Run with Docker Compose:
+Clone this repository or download `docker-compose.yml`, then run this in the same folder:
 ```bash
 docker compose up -d
 ```
